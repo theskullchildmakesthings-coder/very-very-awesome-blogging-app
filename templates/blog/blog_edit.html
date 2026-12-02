@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <a href="{{ url_for('main.index') }}"><p> home </p></a>
+    <h1>Edit Post</h1>
+    <p id="post_id" hidden>{{ post.id }}</p>
+    <p id="redirect" hidden>{{ target }}</p>
+    <form method="post" id="blog_edit_form">
+        <label for="title"></label> <br>
+        <input type="text" name="title" id="title" value='{{ post.title }}' required> <br>
+        <label for="content">body</label> <br>
+        <input type="content" name="content" id="content" value='{{ post.content }}' required> <br>
+        <label for="category">category</label> <br>
+        <select name="category" id="category">
+            <option value="Vi Ridrian">
+                Vi Ridrian
+            </option>
+            <option value="Celenian">
+                Celenian
+            </option>
+            <option value="Cinodrigonak">
+                Cinodrigonak
+            </option>
+        </select> <br>
+        <button type="button" id="submit"> submit </button>
+    </form>
+    <form id="tagsform" name="tagsform">
+        <input type="text" id="tagsinput" name="tagsinput">
+        <button type="button" id="tagsubmit"> add tag </button>
+        <div id="tagsdiv"></div>
+        {% for tag in post.tags %}
+            <p class="tag" id="tag {{ post.tags.index(tag) }}"> {{ tag }} </p>
+        {% endfor %}
+    </form>
+    <script src="{{ url_for('static', filename='blog_edit.js')}}"></script>
+{% endblock %}

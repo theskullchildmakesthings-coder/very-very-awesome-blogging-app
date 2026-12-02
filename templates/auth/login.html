@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div>
+        <h2>Log In</h2>
+        
+        <form method="post">
+            <input type="email" name="email" placeholder="Type your email here"> <br>
+            <input type="password" name="password" placeholder="password"> <br>
+            <input type="checkbox" name="remember"> <br>
+                Remember me
+            <button class="">Log In</button>
+            {% for message in get_flashed_messages() %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        </form>
+    </div>
+{% endblock %}

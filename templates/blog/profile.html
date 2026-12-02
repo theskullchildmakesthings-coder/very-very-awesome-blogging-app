@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1> user: {{ name }} </h1>
+    {% for post in posts %}
+        <div class="posts">
+            <p hidden> {{ post.id }} </p>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.content }}</p>
+            <p>tags: 
+            {% for x in range(post.tags | length) %}
+                {{ post.tags[x] }},
+            {% endfor %}
+            </p>
+            {% if current_user.id == post.author_id %}
+                <a href="{{ url_for('blog.delete_post', id=post['id'], target='blog.profile') }}"> delete </a>
+                <a href="{{ url_for('blog.edit_post', id=post['id'], target='blog.profile') }}"> edit </a>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <script src="{{ url_for('static', filename='blog_edit.js') }}"></script>
+{% endblock %}
