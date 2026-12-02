@@ -2,4 +2,4 @@
 
 Dude you gotta get all this stuff fixed or you WILL implode.
 
-
+By the way this is my first GitHub project, i know, rough stuff. At least i learned all this stuff by myself WITHOUT AI >:)
